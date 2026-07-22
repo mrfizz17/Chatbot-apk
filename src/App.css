@@ -1,0 +1,58 @@
+.Input-fields{
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      margin-top: 20px;
+}
+.js-input-field{
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #059041;
+      border-radius: 10px;
+      outline: none;
+      
+}
+
+.js-send-button{
+      border:none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      background-color: #079e48;
+      color: white;
+      cursor: pointer;
+      outline: none;
+  }
+
+.js-all-messages{
+      flex-grow: 1;
+      overflow: scroll;
+      scrollbar-width: none;
+}
+.js-user{
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+}
+.js-robot{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+}
+.js-text-box{
+      max-width: 300px;
+      background-color: rgb(227, 227, 227);
+      padding:8px 15px;
+      border-radius: 10px;
+}
+
+.loading-spinner{
+      width:30px;
+}
+
+.welcome-message {
+color: rgb(120, 120, 120);
+  text-align: center;
+}
