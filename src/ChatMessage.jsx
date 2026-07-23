@@ -1,10 +1,14 @@
+import userImage from './assets/user.png'
+import robotImage from './assets/robot.png'
 
 export function ChatMessage({message,sender}){
     return(
-        <div {sender==='user' ? className="js-user" : className="js-robot"}>
-        ({sender === "user" && <img src="./assets/user.png" />})
-        {message}
-        ({sender==='robot' && <img src='./assets/robot.png' />})
+        <div className={sender==='user' ? 'js-user': 'js-robot'}>
+        {sender ==='robot' && <img src={robotImage} width="50px"/>}
+        <div className="js-text-box">
+             {message} 
+         </div>
+        {sender === "user" && <img src={userImage} width="50px"/> }
         </div>
     )
 }

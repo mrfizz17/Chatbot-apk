@@ -1,64 +1,57 @@
-import { ChatMessage } from "./ChatMessage.jsx"
+import { ChatMessage } from './ChatMessage';
+import { useRef } from 'react';
+import { useEffect } from 'react';
 
-export function ChatMessages(){
-    const chatMessages=[
-        {
-            message:'hello',
-            sender:'user'
-        },
-        {
-            message:'hi',
-            sender:'robot'
-        },
-        {
-            message:'how are you ?',
-            sender:'user'
-        },
-        {
-            message:'I am fine ! You ?',
-            sender:'user'
+
+ export function ChatMessages({chatMessages}){
+    
+
+      const containerElem = useRef(null);
+
+      useEffect(()=>{
+        const element = containerElem.current;
+
+        if(element){
+          element.scrollTop = element.scrollHeight;
         }
-    ]
 
-    // {chatMessages.forEach((message)=>{
-    //     return(
-    //         <ChatMessage 
-    //             message={message.message}
-    //             sender={message.sender}
-            
-    //         />
-    //     )
-    // })}
-
-     
-    return(
-
-        // <ChatMessage 
-        //     {chatMessages.forEach((message)=>{
-        //         message=message.message
-        //         sender=message.sender
-        //     })}
         
-        // />
-        <>
+      },[chatMessages])
+  
 
-            {
-                chatMessages.forEach((messages)=>{
-            
+        return (
+
+          <div className='js-all-messages'
+            ref={containerElem}
+          >
+          
+             {
+                chatMessages.map((messages)=>{
+                  return(
+                    
                     <ChatMessage 
                         message={messages.message}
                         sender={messages.sender}
-                    
+                        key={messages.id}
                     />
-            
+                    
+                    
+                  )
                 })
             }
-        </>
+
+          </div>
+          
+        )
+
+           
+        
 
         
            
-    )
+    
    
 
 
 }
+
