@@ -1,9 +1,13 @@
 import  loadingImage from './assets/loading-spinner.gif'
-import {chatbot} from 'supersimpledev'
+import {Chatbot} from 'supersimpledev'
 import { useState } from 'react';
+import dayjs from 'dayjs';
 
 
 export function ChatInput({chatMessages,setChatMessages}){
+
+      
+   
 
   const [inputMessage,setInputMesage] = useState('');
 
@@ -20,7 +24,8 @@ export function ChatInput({chatMessages,setChatMessages}){
       {
         message:inputMessage,
         sender:'user',
-        id : crypto.randomUUID()
+        id : crypto.randomUUID(),
+        time: dayjs().valueOf()
       }
       
 
@@ -33,13 +38,14 @@ export function ChatInput({chatMessages,setChatMessages}){
       {
         message:<img src={loadingImage} className='loading-spinner' />,
         sender:'robot',
-        id : crypto.randomUUID()
+        id : crypto.randomUUID(),
+        time: dayjs().valueOf()
       }
     ]
       
     )
 
-    const response = await chatbot.getResponseAsync(inputMessage);
+    const response = await Chatbot.getResponseAsync(inputMessage);
 
     
      
@@ -52,7 +58,8 @@ export function ChatInput({chatMessages,setChatMessages}){
       {
         message:response,
         sender:'robot',
-        id : crypto.randomUUID()
+        id : crypto.randomUUID(),
+        time: dayjs().valueOf()
       }
     ]
        
@@ -63,6 +70,10 @@ export function ChatInput({chatMessages,setChatMessages}){
 
 
 
+  }
+
+  function clearMessage(){
+     setChatMessages([]);
   }
 
 
@@ -94,6 +105,15 @@ export function ChatInput({chatMessages,setChatMessages}){
           ]}
         
        >SEND</button>
+
+       <button
+
+          className='js-send-button'
+          onClick={()=>[
+            clearMessage()
+          ]}
+        
+       >Clear</button>
     
     </div>
    

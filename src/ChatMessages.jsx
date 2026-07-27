@@ -32,6 +32,7 @@ import { useEffect } from 'react';
                     <ChatMessage 
                         message={messages.message}
                         sender={messages.sender}
+                        time ={messages.time}
                         key={messages.id}
                     />
                     
